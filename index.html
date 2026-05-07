@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tránsito de Venus — una exposición interactiva sobre el fenómeno astronómico que redefinió nuestra comprensión del sistema solar.">
+  <title>Tránsito de Venus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-home">
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAV -->
+  <nav id="main-nav" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="nav-logo" aria-label="Inicio">
+      <div class="nav-logo-dot" aria-hidden="true"></div>
+      TRÁNSITO DE VENUS
+    </a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sol.html">Sol</a></li>
+      <li><a href="venus.html">Venus</a></li>
+      <li><a href="tierra.html">Tierra</a></li>
+      <li><a href="exoplanetas.html">Laboratorio</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-label">FENÓMENO ASTRONÓMICO · EXPOSICIÓN INTERACTIVA</p>
+    <h1 class="hero-title">
+      El <em>Tránsito</em><br>de Venus
+    </h1>
+    <p class="hero-sub">
+      Un punto negro cruzando el Sol. Un fenómeno que ocurre dos veces por siglo.
+      La medición que le dio escala al universo conocido.
+    </p>
+    <a href="sol.html" class="btn-primary">
+      Comenzar exploración <span aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <!-- PREGUNTA INICIAL -->
+  <section style="position:relative;z-index:1;padding:0 2rem;" aria-label="Pregunta inicial">
+    <div class="predict-block" data-correct="1">
+      <div class="predict-header">
+        <span class="predict-tag">Antes de comenzar — predice</span>
+        <p class="predict-q">¿Cada cuánto tiempo ocurre el tránsito de Venus visto desde la Tierra?</p>
+      </div>
+      <div class="predict-opts" role="group" aria-label="Opciones de respuesta">
+        <button class="predict-opt" type="button">
+          <span class="opt-letter" aria-hidden="true">A</span>
+          Cada año, como los eclipses
+        </button>
+        <button class="predict-opt" type="button">
+          <span class="opt-letter" aria-hidden="true">B</span>
+          En pares con siglos de diferencia
+        </button>
+        <button class="predict-opt" type="button">
+          <span class="opt-letter" aria-hidden="true">C</span>
+          Exactamente cada 50 años
+        </button>
+        <button class="predict-opt" type="button">
+          <span class="opt-letter" aria-hidden="true">D</span>
+          Solo ha ocurrido una vez
+        </button>
+      </div>
+      <div class="predict-reveal">
+        <span class="predict-verdict"></span>
+        <p class="predict-explanation">
+          El tránsito de Venus ocurre en <strong>pares separados por 8 años</strong>, pero entre un par y el siguiente pasan 105 o 121 años. Los últimos tránsitos fueron en <strong>2004 y 2012</strong>. El próximo no será hasta <strong>el año 2117</strong>.
+        </p>
+        <a href="sol.html" class="btn-reveal-next">Explorar el fenómeno →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISUALIZACIÓN ORBITAL -->
+  <section class="viz-section" aria-label="Visualización orbital">
+    <p class="viz-label">SISTEMA SOLAR — PERSPECTIVA SIMPLIFICADA</p>
+    <div class="viz-container" role="img" aria-label="Diagrama del tránsito de Venus entre el Sol y la Tierra">
+      <div class="sun-rays" aria-hidden="true"></div>
+      <div class="alignment-line" aria-hidden="true"></div>
+      <span class="distance-label left" aria-hidden="true">0.72 UA</span>
+      <span class="distance-label right" aria-hidden="true">1.00 UA</span>
+
+      <!-- Sol -->
+      <a href="sol.html" class="celestial-body sun" aria-label="Ir a la sección del Sol" tabindex="0">
+        <div class="sun-glow" aria-hidden="true"></div>
+        <div class="sun-surface" aria-hidden="true">
+          <div class="sun-corona" aria-hidden="true"></div>
+        </div>
+        <div class="body-label" aria-hidden="true">SOL<br><span>Ø 1 392 700 km</span></div>
+      </a>
+
+      <!-- Órbita + Venus -->
+      <div class="transit-orbit" aria-hidden="true">
+        <a href="venus.html" class="venus" aria-label="Ir a la sección de Venus">
+          <div class="venus-surface planet-surface" aria-hidden="true"></div>
+        </a>
+      </div>
+
+      <!-- Tierra -->
+      <a href="tierra.html" class="celestial-body earth" aria-label="Ir a la sección de la Tierra" tabindex="0">
+        <div class="earth-surface planet-surface" aria-hidden="true">
+          <div class="earth-moon" aria-hidden="true"></div>
+        </div>
+        <div class="body-label" aria-hidden="true">TIERRA<br><span>Ø 12 742 km</span></div>
+      </a>
+    </div>
+    <p class="viz-caption" aria-label="Instrucción">
+      Haz clic en cada cuerpo para explorar su rol en el fenómeno
+    </p>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-row" aria-label="Datos clave">
+    <div class="stat-item">
+      <div class="stat-num" data-target="2" data-suffix=" veces">2<span>veces</span></div>
+      <div class="stat-desc">en el siglo XXI<br>(2004 y 2012)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-raw="105">105<span>años</span></div>
+      <div class="stat-desc">entre pares de<br>tránsitos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="2117" data-suffix="">2117</div>
+      <div class="stat-desc">próximo tránsito<br>visible</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-raw="149">149<span>M km</span></div>
+      <div class="stat-desc">distancia Tierra–Sol<br>medida con el tránsito</div>
+    </div>
+  </section>
+
+  <!-- INFO CARDS -->
+  <section class="info-block" aria-label="Conceptos clave">
+    <div class="info-inner">
+      <article class="info-card">
+        <div class="info-card-num">01 / FENÓMENO</div>
+        <h3>¿Qué es el tránsito?</h3>
+        <p>
+          El tránsito de Venus ocurre cuando Venus pasa entre la Tierra y el Sol,
+          visible como un pequeño punto oscuro moviéndose lentamente sobre el disco solar.
+          Dura entre 5 y 7 horas.
+        </p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-num">02 / HISTORIA</div>
+        <h3>La gran medición del universo</h3>
+        <p>
+          En 1716, Edmond Halley propuso que observando el tránsito desde distintos puntos
+          de la Tierra, se podría calcular la distancia al Sol usando la paralaje.
+          La expedición de 1769 involucró a 150 observadores en todo el mundo.
+        </p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-num">03 / EXOPLANETAS</div>
+        <h3>El mismo principio, a escala galáctica</h3>
+        <p>
+          Hoy usamos el mismo método para detectar planetas alrededor de otras estrellas.
+          La misión Kepler descubrió más de 2 600 exoplanetas midiendo pequeñas disminuciones
+          en el brillo estelar durante el tránsito.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section" aria-label="Línea de tiempo histórica">
+    <header class="timeline-section-header">
+      <span class="section-tag">HISTORIA</span>
+      <h2 class="section-title">Los tránsitos que<br><em>cambiaron la ciencia</em></h2>
+      <p class="section-sub">Haz clic en cada evento para expandirlo</p>
+    </header>
+
+    <ol class="htimeline" aria-label="Eventos históricos">
+      <li class="ht-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="ht-dot" aria-hidden="true"></div>
+        <span class="ht-year">1627</span>
+        <div class="ht-card">
+          <h4>Primera predicción: Kepler</h4>
+          <div class="ht-body">
+            <p>Johannes Kepler predijo el tránsito de Venus de 1631 usando sus leyes del movimiento planetario. Aunque no pudo observarlo (murió en 1630), sus cálculos fueron correctos.</p>
+          </div>
+        </div>
+      </li>
+      <li class="ht-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="ht-dot" aria-hidden="true"></div>
+        <span class="ht-year">1639</span>
+        <div class="ht-card">
+          <h4>Primera observación: Horrocks</h4>
+          <div class="ht-body">
+            <p>Jeremiah Horrocks y su amigo William Crabtree fueron los únicos en observar el tránsito de Venus el 4 de diciembre de 1639, en Inglaterra. Horrocks tenía solo 20 años.</p>
+          </div>
+        </div>
+      </li>
+      <li class="ht-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="ht-dot" aria-hidden="true"></div>
+        <span class="ht-year">1716</span>
+        <div class="ht-card">
+          <h4>El método de Halley</h4>
+          <div class="ht-body">
+            <p>Edmond Halley publicó su método para determinar la unidad astronómica usando la paralaje del tránsito de Venus. Sabía que no viviría para verlo, pero esperaba que las generaciones futuras lo hicieran.</p>
+          </div>
+        </div>
+      </li>
+      <li class="ht-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="ht-dot" aria-hidden="true"></div>
+        <span class="ht-year">1769</span>
+        <div class="ht-card">
+          <h4>La gran expedición global</h4>
+          <div class="ht-body">
+            <p>Más de 150 observadores en 77 ubicaciones de todo el mundo, incluyendo el Capitán James Cook en Tahití, registraron el tránsito. Sus datos permitieron calcular la distancia Tierra–Sol con una precisión del 2%.</p>
+          </div>
+        </div>
+      </li>
+      <li class="ht-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="ht-dot" aria-hidden="true"></div>
+        <span class="ht-year">1882</span>
+        <div class="ht-card">
+          <h4>El último tránsito del siglo XIX</h4>
+          <div class="ht-body">
+            <p>El tránsito del 6 de diciembre de 1882 fue el último del siglo XIX, observado con telescopios y fotografía. El siguiente par no ocurriría hasta 2004 y 2012.</p>
+          </div>
+        </div>
+      </li>
+      <li class="ht-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="ht-dot" aria-hidden="true"></div>
+        <span class="ht-year">2004–2012</span>
+        <div class="ht-card">
+          <h4>Los tránsitos del siglo XXI</h4>
+          <div class="ht-body">
+            <p>Los únicos dos tránsitos visibles en el siglo XXI ocurrieron el 8 de junio de 2004 y el 5–6 de junio de 2012. Millones de personas los observaron en vivo. El próximo será el 10–11 de diciembre de 2117.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">
+        <div class="nav-logo-dot" aria-hidden="true"></div>
+        TRÁNSITO DE VENUS
+      </a>
+      <nav class="footer-links" aria-label="Navegación del pie de página">
+        <a href="sol.html">El Sol</a>
+        <a href="venus.html">Venus</a>
+        <a href="tierra.html">La Tierra</a>
+        <a href="exoplanetas.html">Laboratorio</a>
+        <a href="quiz.html">Quiz Final</a>
+      </nav>
+      <p class="footer-note">
+        Próximo tránsito: <strong>10 dic 2117</strong>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

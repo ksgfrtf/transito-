@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="El Sol — escenario del tránsito de Venus. Aprende sobre el papel del Sol en el fenómeno astronómico.">
+  <title>El Sol — Tránsito de Venus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-sol">
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAV -->
+  <nav id="main-nav" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="nav-logo" aria-label="Inicio">
+      <div class="nav-logo-dot" aria-hidden="true"></div>
+      TRÁNSITO DE VENUS
+    </a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sol.html">Sol</a></li>
+      <li><a href="venus.html">Venus</a></li>
+      <li><a href="tierra.html">Tierra</a></li>
+      <li><a href="exoplanetas.html">Laboratorio</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <!-- LAYOUT PLANETA -->
+  <main class="planet-page sol-page" id="main-content">
+    <!-- HERO DEL SOL -->
+    <aside class="planet-hero" aria-hidden="true">
+      <div class="planet-display sol-display">
+        <div class="sol-glow-outer"></div>
+        <div class="sol-corona-anim"></div>
+        <div class="planet-big sol-big">
+          <div class="sol-surface-anim"></div>
+          <div class="sol-flare"></div>
+          <div class="sol-flare sol-flare-2"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <article class="planet-content">
+      <a href="index.html" class="back-btn" aria-label="Volver al inicio">← Inicio</a>
+      <span class="planet-tag">01 / EL SOL</span>
+
+      <h1 class="planet-title">
+        El escenario<br>del <em>tránsito</em>
+      </h1>
+
+      <!-- PREDICCIÓN PRIMERO -->
+      <div class="predict-block" data-correct="2">
+        <div class="predict-header">
+          <span class="predict-tag">Predice antes de leer</span>
+          <p class="predict-q">¿Cuántas veces cabe la Tierra dentro del Sol?</p>
+        </div>
+        <div class="predict-opts" role="group" aria-label="Opciones de respuesta">
+          <button class="predict-opt" type="button">
+            <span class="opt-letter" aria-hidden="true">A</span>
+            ~100 veces
+          </button>
+          <button class="predict-opt" type="button">
+            <span class="opt-letter" aria-hidden="true">B</span>
+            ~500 veces
+          </button>
+          <button class="predict-opt" type="button">
+            <span class="opt-letter" aria-hidden="true">C</span>
+            ~1 300 000 veces
+          </button>
+          <button class="predict-opt" type="button">
+            <span class="opt-letter" aria-hidden="true">D</span>
+            ~10 000 veces
+          </button>
+        </div>
+        <div class="predict-reveal">
+          <span class="predict-verdict"></span>
+          <p class="predict-explanation">
+            El Sol tiene un diámetro de <strong>1 392 700 km</strong>, aproximadamente 109 veces el diámetro terrestre.
+            En volumen, <strong>caben 1 300 000 Tierras</strong> dentro del Sol.
+            Venus, siendo similar en tamaño a la Tierra, ocupa un área de apenas <strong>1/3000 del disco solar</strong> durante el tránsito.
+          </p>
+          <a href="#sol-interaccion" class="btn-reveal-next">Ver la comparación →</a>
+        </div>
+      </div>
+
+      <!-- COMPARADOR INTERACTIVO -->
+      <div class="planet-interact" id="sol-interaccion">
+        <p class="interact-title">COMPARADOR DE TAMAÑO RELATIVO</p>
+        <p class="interact-desc">
+          Esta visualización muestra cuánto espacio ocupa cada planeta en relación al diámetro solar.
+          La barra del Sol representa el 100%.
+        </p>
+        <div class="sol-size-bar-wrap" role="img" aria-label="Comparador de tamaño relativo">
+          <div class="size-bar-row">
+            <span class="size-bar-label">Sol</span>
+            <div class="size-bar-track" title="Sol: 1 392 700 km">
+              <div class="size-bar-fill sol-fill"></div>
+            </div>
+            <span class="size-bar-value">1 392 700 km</span>
+          </div>
+          <div class="size-bar-row">
+            <span class="size-bar-label">Venus</span>
+            <div class="size-bar-track" title="Venus: 12 104 km">
+              <div class="size-bar-fill venus-fill" style="width:0.87%"></div>
+            </div>
+            <span class="size-bar-value">12 104 km</span>
+          </div>
+          <div class="size-bar-row">
+            <span class="size-bar-label">Tierra</span>
+            <div class="size-bar-track" title="Tierra: 12 742 km">
+              <div class="size-bar-fill earth-fill" style="width:0.91%"></div>
+            </div>
+            <span class="size-bar-value">12 742 km</span>
+          </div>
+        </div>
+        <p class="size-compare-note">
+          Durante el tránsito, Venus aparece como un punto de <strong>~1/32 del radio solar</strong>.
+          Desde la Tierra parece pequeño, pero en realidad tiene casi el mismo tamaño que nuestro planeta.
+        </p>
+      </div>
+
+      <!-- DATOS CLAVE -->
+      <div class="planet-facts" role="list" aria-label="Datos del Sol">
+        <div class="fact-item" role="listitem">
+          <span class="fact-icon" aria-hidden="true">🌡️</span>
+          <div>
+            <strong>Temperatura superficie</strong>
+            <span>5 778 K (5 505 °C)</span>
+          </div>
+        </div>
+        <div class="fact-item" role="listitem">
+          <span class="fact-icon" aria-hidden="true">📏</span>
+          <div>
+            <strong>Diámetro</strong>
+            <span>1 392 700 km</span>
+          </div>
+        </div>
+        <div class="fact-item" role="listitem">
+          <span class="fact-icon" aria-hidden="true">⚡</span>
+          <div>
+            <strong>Luminosidad</strong>
+            <span>3.8 × 10²⁶ vatios</span>
+          </div>
+        </div>
+        <div class="fact-item" role="listitem">
+          <span class="fact-icon" aria-hidden="true">🔄</span>
+          <div>
+            <strong>Rotación ecuatorial</strong>
+            <span>25.4 días terrestres</span>
+          </div>
+        </div>
+        <div class="fact-item" role="listitem">
+          <span class="fact-icon" aria-hidden="true">⚗️</span>
+          <div>
+            <strong>Composición</strong>
+            <span>74% H₂, 24% He</span>
+          </div>
+        </div>
+        <div class="fact-item" role="listitem">
+          <span class="fact-icon" aria-hidden="true">⏱️</span>
+          <div>
+            <strong>Luz al llegar a la Tierra</strong>
+            <span>8 minutos 20 segundos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXTO CIENTÍFICO -->
+      <div class="planet-text">
+        <h3>El disco solar: el fondo del tránsito</h3>
+        <p>
+          Durante el tránsito, el Sol actúa como una pantalla luminosa sobre la que Venus proyecta su silueta.
+          Para que sea visible, el Sol debe estar sobre el horizonte y Venus debe pasar
+          exactamente frente al disco, no por encima ni por debajo.
+          Esto ocurre solo cuando la Tierra cruza los <strong>nodos de la órbita de Venus</strong>
+          (los puntos donde su órbita inclinada corta el plano de la eclíptica).
+        </p>
+
+        <h3>¿Por qué el tránsito ayudó a medir la UA?</h3>
+        <p>
+          Desde dos puntos distintos de la Tierra, Venus recorre caminos ligeramente diferentes
+          sobre el disco solar. Esta diferencia de perspectiva, la <strong>paralaje solar</strong>,
+          permite triangular la distancia hasta Venus, y con ello, calcular todas las distancias
+          del sistema solar usando las leyes de Kepler.
+        </p>
+
+        <h3>La misma técnica, otras estrellas</h3>
+        <p>
+          Hoy, el telescopio Kepler y la misión TESS monitorean el brillo de millones de estrellas.
+          Cuando un planeta pasa frente a su estrella, el brillo cae ligeramente.
+          Ese mismo principio que usamos para observar el tránsito de Venus desde la Tierra
+          es el que nos ha revelado más de <strong>5 500 exoplanetas confirmados</strong>.
+        </p>
+      </div>
+
+      <!-- ACTIVIDAD DE EXPOSICIÓN -->
+      <div class="expo-activity" aria-label="Actividad práctica">
+        <p class="expo-tag">ACTIVIDAD DE EXPOSICIÓN</p>
+        <h3 class="expo-title">Simula el Sol con una linterna</h3>
+        <ul class="expo-steps" role="list">
+          <li class="expo-step" role="listitem">
+            <span class="expo-step-icon" aria-hidden="true">🔦</span>
+            <span>Usa una <strong>linterna o lámpara</strong> como el Sol: la fuente de luz que proyecta el disco solar.</span>
+          </li>
+          <li class="expo-step" role="listitem">
+            <span class="expo-step-icon" aria-hidden="true">📐</span>
+            <span>Nota cómo desde cerca, la linterna ilumina todo. Desde lejos, parece más pequeña y su haz es más paralelo, similar a cómo recibimos la luz solar.</span>
+          </li>
+          <li class="expo-step" role="listitem">
+            <span class="expo-step-icon" aria-hidden="true">👁️</span>
+            <span>Proyecta la luz sobre una pared blanca: así tendrás el "disco solar" sobre el que Venus transitará. <strong>Nunca observes el Sol real sin filtro.</strong></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- NAVEGACIÓN -->
+      <nav class="planet-nav-row" aria-label="Siguiente sección">
+        <a href="venus.html" class="planet-nav-btn" aria-label="Ir a Venus">
+          Venus: el protagonista →
+        </a>
+        <a href="index.html" class="planet-nav-btn planet-nav-btn-alt" aria-label="Volver al inicio">
+          ← Inicio
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">
+        <div class="nav-logo-dot" aria-hidden="true"></div>
+        TRÁNSITO DE VENUS
+      </a>
+      <nav class="footer-links" aria-label="Navegación del pie de página">
+        <a href="sol.html">El Sol</a>
+        <a href="venus.html">Venus</a>
+        <a href="tierra.html">La Tierra</a>
+        <a href="exoplanetas.html">Laboratorio</a>
+        <a href="quiz.html">Quiz Final</a>
+      </nav>
+      <p class="footer-note">
+        Próximo tránsito: <strong>10 dic 2117</strong>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

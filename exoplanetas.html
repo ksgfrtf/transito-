@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorio de Exoplanetas — simula el método del tránsito para detectar planetas alrededor de otras estrellas.">
+  <title>Laboratorio de Exoplanetas — Tránsito de Venus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-exoplanetas">
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAV -->
+  <nav id="main-nav" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="nav-logo" aria-label="Inicio">
+      <div class="nav-logo-dot" aria-hidden="true"></div>
+      TRÁNSITO DE VENUS
+    </a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sol.html">Sol</a></li>
+      <li><a href="venus.html">Venus</a></li>
+      <li><a href="tierra.html">Tierra</a></li>
+      <li><a href="exoplanetas.html">Laboratorio</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <main class="exo-sim-page" id="main-content">
+
+    <!-- HERO -->
+    <header class="exosim-hero">
+      <span class="exosim-tag">04 / LABORATORIO DE EXOPLANETAS</span>
+      <h1 class="exosim-title">
+        Detecta planetas como<br><em>Kepler y TESS</em>
+      </h1>
+      <p class="section-sub" style="max-width:600px;margin:0.75rem auto 0;">
+        El mismo principio del tránsito de Venus se usa hoy para descubrir mundos alrededor de otras estrellas.
+        Controla los parámetros y observa cómo cambia la señal.
+      </p>
+    </header>
+
+    <!-- INTRO CARDS -->
+    <div class="exosim-intro-grid" aria-label="Conceptos del laboratorio">
+      <article class="exosim-intro-card">
+        <span class="exosim-intro-icon" aria-hidden="true">⭐</span>
+        <h3>Fotometría estelar</h3>
+        <p>Medimos el brillo de una estrella con alta precisión. Cuando un planeta pasa frente a ella, el brillo baja ligeramente.</p>
+      </article>
+      <article class="exosim-intro-card">
+        <span class="exosim-intro-icon" aria-hidden="true">📉</span>
+        <h3>Curva de luz</h3>
+        <p>La caída de brillo dibuja una curva característica. Su profundidad revela el tamaño del planeta; su duración, la velocidad orbital.</p>
+      </article>
+      <article class="exosim-intro-card">
+        <span class="exosim-intro-icon" aria-hidden="true">🎛️</span>
+        <h3>Variables del sistema</h3>
+        <p>El tamaño del planeta, su inclinación y el ruido de la señal determinan si podemos detectarlo o no. Experimenta con los controles.</p>
+      </article>
+      <article class="exosim-intro-card">
+        <span class="exosim-intro-icon" aria-hidden="true">🔍</span>
+        <h3>Modo Reto</h3>
+        <p>¿Hay planeta o no? Analiza la curva de luz y decide como lo haría un astrónomo profesional antes de ver la respuesta.</p>
+      </article>
+    </div>
+
+    <!-- LABORATORIO PRINCIPAL -->
+    <section class="sim-wrapper" aria-label="Simulador de tránsito estelar">
+
+      <!-- CHALLENGE BANNER -->
+      <div class="challenge-banner" id="challenge-banner" aria-live="polite" role="status">
+        <span class="challenge-badge">MODO RETO</span>
+        <span class="challenge-text">¿Hay planeta o no? Observa la curva y decide</span>
+      </div>
+
+      <!-- HEADER DEL LAB -->
+      <div class="sim-header">
+        <div class="sim-header-text">
+          <span class="exosim-tag">SIMULADOR FOTOMÉTRICO</span>
+          <h2 class="sim-title">Observatorio Estelar</h2>
+          <p class="sim-subtitle">
+            Genera un sistema, ajusta los parámetros y analiza la curva de luz.
+            Cuando la curva esté completa, haz tu predicción.
+          </p>
+        </div>
+        <div class="sim-controls">
+          <button class="btn-generate" id="btn-generate" aria-label="Generar nuevo sistema estelar">
+            <span class="btn-generate-icon" aria-hidden="true">⟳</span>
+            Nuevo sistema
+          </button>
+          <div class="speed-control" role="group" aria-label="Velocidad de simulación">
+            <span class="speed-label">VEL</span>
+            <div class="speed-btns">
+              <button class="speed-btn active" data-speed="0.5" aria-label="Velocidad 0.5x">0.5×</button>
+              <button class="speed-btn" data-speed="1" aria-label="Velocidad 1x">1×</button>
+              <button class="speed-btn" data-speed="2" aria-label="Velocidad 2x">2×</button>
+            </div>
+          </div>
+          <button class="btn-astronomer" id="btn-astronomer" aria-pressed="false" aria-label="Activar modo astrónomo">
+            ⚗ Astrónomo
+          </button>
+          <button class="btn-challenge" id="btn-challenge" aria-pressed="false" aria-label="Activar modo reto">
+            🔍 Modo Reto
+          </button>
+        </div>
+      </div>
+
+      <!-- PANTALLA IDLE -->
+      <div class="sim-idle" id="sim-idle" aria-label="Estado inicial del simulador">
+        <div class="sim-idle-scope" aria-hidden="true">
+          <div class="scope-ring scope-ring-1"></div>
+          <div class="scope-ring scope-ring-2"></div>
+          <div class="scope-ring scope-ring-3"></div>
+          <div class="sim-idle-star"></div>
+        </div>
+        <p>Pulsa <strong>"Nuevo sistema"</strong> para iniciar la observación</p>
+        <p style="font-size:0.8rem;opacity:0.6;">El simulador generará un sistema estelar y comenzará la detección fotométrica</p>
+      </div>
+
+      <!-- PANEL PRINCIPAL (oculto hasta generar) -->
+      <div class="sim-main" id="sim-main" aria-live="polite">
+
+        <!-- GRID: TELESCOPIO + CONTROLES -->
+        <div class="lab-grid">
+
+          <!-- Vista telescópica -->
+          <div class="sim-telescope-row">
+            <div class="sim-panel-label-row">
+              <span class="sim-panel-label">Vista telescópica</span>
+              <span class="sim-star-badge" id="star-badge" aria-live="polite">— / —</span>
+              <span class="sim-live-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                EN VIVO
+              </span>
+            </div>
+            <div class="telescope-frame" role="img" aria-label="Vista telescópica del sistema estelar">
+              <canvas id="telescope-canvas" aria-hidden="true"></canvas>
+              <div class="vignette" aria-hidden="true"></div>
+              <div class="reticle" aria-hidden="true">
+                <div class="reticle-h"></div>
+                <div class="reticle-v"></div>
+                <div class="reticle-circle reticle-c1"></div>
+                <div class="reticle-circle reticle-c2"></div>
+              </div>
+              <div class="hud hud-tl" id="hud-tl" aria-hidden="true"></div>
+              <div class="hud hud-tr" id="hud-tr" aria-hidden="true"></div>
+              <div class="hud hud-bl" id="hud-bl" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Panel de controles -->
+          <div class="lab-controls-panel" role="group" aria-label="Controles del sistema">
+            <span class="lab-controls-title">PARÁMETROS DEL SISTEMA</span>
+
+            <div class="lab-control">
+              <div class="lab-control-header">
+                <span class="lab-control-name">Tamaño del planeta</span>
+                <span class="lab-control-value" id="sl-size-val">100%</span>
+              </div>
+              <input type="range" class="lab-slider" id="sl-size"
+                min="0.05" max="0.35" step="0.01" value="0.18"
+                aria-label="Tamaño del planeta" aria-valuemin="0.05" aria-valuemax="0.35">
+              <span class="lab-control-hint">Mayor planeta → mayor caída de brillo</span>
+            </div>
+
+            <div class="lab-control">
+              <div class="lab-control-header">
+                <span class="lab-control-name">Velocidad orbital</span>
+                <span class="lab-control-value" id="sl-speed-val">1.0×</span>
+              </div>
+              <input type="range" class="lab-slider" id="sl-speed"
+                min="0.3" max="3.0" step="0.1" value="1.0"
+                aria-label="Velocidad orbital" aria-valuemin="0.3" aria-valuemax="3.0">
+              <span class="lab-control-hint">Mayor velocidad → tránsitos más cortos</span>
+            </div>
+
+            <div class="lab-control">
+              <div class="lab-control-header">
+                <span class="lab-control-name">Inclinación orbital</span>
+                <span class="lab-control-value" id="sl-inclination-val">0°</span>
+              </div>
+              <input type="range" class="lab-slider" id="sl-inclination"
+                min="0" max="90" step="1" value="0"
+                aria-label="Inclinación orbital" aria-valuemin="0" aria-valuemax="90">
+              <div class="inclination-indicator transit-yes" id="inclination-indicator" aria-live="polite">
+                ✓ Tránsito visible
+              </div>
+            </div>
+
+            <div class="lab-control">
+              <div class="lab-control-header">
+                <span class="lab-control-name">Brillo estelar</span>
+                <span class="lab-control-value" id="sl-brightness-val">1.00</span>
+              </div>
+              <input type="range" class="lab-slider" id="sl-brightness"
+                min="0.5" max="1.5" step="0.05" value="1.0"
+                aria-label="Brillo estelar" aria-valuemin="0.5" aria-valuemax="1.5">
+              <span class="lab-control-hint">Afecta la amplitud de la señal</span>
+            </div>
+
+            <div class="lab-control">
+              <div class="lab-control-header">
+                <span class="lab-control-name">Ruido de señal</span>
+                <span class="lab-control-value" id="sl-noise-val">20%</span>
+              </div>
+              <input type="range" class="lab-slider" id="sl-noise"
+                min="0.0" max="0.8" step="0.05" value="0.2"
+                aria-label="Ruido de señal" aria-valuemin="0" aria-valuemax="0.8">
+              <span class="lab-control-hint">Alto ruido dificulta la detección</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CURVA DE LUZ -->
+        <div class="sim-light-row">
+          <div class="sim-panel-label-row">
+            <span class="sim-panel-label">Curva de luz fotométrica</span>
+            <span class="sim-panel-sublabel">Flujo normalizado vs. Fase orbital</span>
+            <span class="lc-counter" id="lc-counter" aria-live="polite">0%</span>
+          </div>
+          <canvas id="lightcurve-canvas" aria-label="Curva de luz fotométrica" role="img"></canvas>
+          <div class="lc-footer" aria-label="Leyenda de la curva de luz">
+            <div class="lc-footer-item">
+              <div class="lc-legend-dot lc-dot-signal" aria-hidden="true"></div>
+              <span>Señal fotométrica</span>
+            </div>
+            <div class="lc-footer-item">
+              <div class="lc-legend-dot lc-dot-trend" aria-hidden="true"></div>
+              <span>Flujo base (1.0)</span>
+            </div>
+            <span class="lc-footer-right">Fotómetro de alta precisión</span>
+          </div>
+        </div>
+
+        <!-- QUIZ DE PREDICCIÓN (se activa al completar la curva) -->
+        <div class="sim-quiz" id="sim-quiz" style="opacity:0.3;" aria-label="Predicción del sistema">
+          <div class="quiz-question">
+            <span class="quiz-icon" aria-hidden="true">🔭</span>
+            <span>Basándote en la curva de luz, ¿qué detectas?</span>
+          </div>
+          <p class="quiz-hint" id="quiz-hint-text">Analiza la señal. Una caída clara y periódica indica un planeta en tránsito.</p>
+          <div class="quiz-options" role="group" aria-label="Opciones de detección">
+            <button class="quiz-option" data-answer="yes" type="button" aria-label="Hay un planeta en tránsito">
+              <span class="quiz-option-icon" aria-hidden="true">🪐</span>
+              <div class="quiz-option-content">
+                <strong>Sí, hay un planeta</strong>
+                <span>Detecto una señal de tránsito clara</span>
+              </div>
+            </button>
+            <button class="quiz-option" data-answer="no" type="button" aria-label="No hay planeta">
+              <span class="quiz-option-icon" aria-hidden="true">⭐</span>
+              <div class="quiz-option-content">
+                <strong>No hay planeta</strong>
+                <span>Solo veo variación estelar o ruido</span>
+              </div>
+            </button>
+          </div>
+          <div class="quiz-result" id="quiz-result" style="display:none;" aria-live="polite">
+            <div class="quiz-result-icon" aria-hidden="true"></div>
+            <div class="quiz-result-verdict"></div>
+            <div class="quiz-result-explanation"></div>
+            <button class="btn-retry" id="btn-sim-retry" type="button" aria-label="Generar nuevo sistema">
+              ⟳ Nuevo sistema
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /sim-main -->
+    </section><!-- /sim-wrapper -->
+
+    <!-- PANEL ASTRÓNOMO (oculto por defecto) -->
+    <section class="astronomer-panel" id="astronomer-panel" style="display:none;" aria-label="Datos del modo astrónomo">
+      <div class="astro-panel-title">
+        <span aria-hidden="true">⚗</span> ANÁLISIS ESPECTROSCÓPICO Y FOTOMÉTRICO
+      </div>
+      <div class="astro-data-grid">
+        <div class="astro-datum">
+          <div class="astro-datum-label">Profundidad tránsito</div>
+          <div class="astro-datum-value" id="astro-depth">—</div>
+          <div class="astro-datum-unit">% de flujo</div>
+        </div>
+        <div class="astro-datum">
+          <div class="astro-datum-label">Período orbital</div>
+          <div class="astro-datum-value" id="astro-period">—</div>
+          <div class="astro-datum-unit">horas simuladas</div>
+        </div>
+        <div class="astro-datum">
+          <div class="astro-datum-label">Radio Rp/Rs</div>
+          <div class="astro-datum-value" id="astro-rratio">—</div>
+          <div class="astro-datum-unit">% del radio estelar</div>
+        </div>
+        <div class="astro-datum">
+          <div class="astro-datum-label">Temp. estimada</div>
+          <div class="astro-datum-value" id="astro-temp">—</div>
+          <div class="astro-datum-unit">Kelvin</div>
+        </div>
+        <div class="astro-datum">
+          <div class="astro-datum-label">Semieje mayor</div>
+          <div class="astro-datum-value" id="astro-dist">—</div>
+          <div class="astro-datum-unit">UA estimadas</div>
+        </div>
+        <div class="astro-datum">
+          <div class="astro-datum-label">Masa estimada</div>
+          <div class="astro-datum-value" id="astro-mass">—</div>
+          <div class="astro-datum-unit">masas terrestres</div>
+        </div>
+      </div>
+      <p class="astro-note">Los datos se revelan tras hacer tu predicción en modo reto · Basado en sistemas reales de Kepler/TESS</p>
+    </section>
+
+    <!-- QR Y ACCESO MÓVIL -->
+    <section class="qr-section" aria-label="Código QR para acceso móvil">
+      <div class="qr-inner">
+        <div class="qr-text-col">
+          <span class="exosim-tag">EXPOSICIÓN FÍSICA</span>
+          <h2 class="qr-title">Accede desde tu teléfono</h2>
+          <p class="qr-desc">
+            Durante la exposición, puedes escanear este código QR para
+            abrir esta simulación directamente en tu dispositivo y
+            explorarla mientras observas el modelo físico.
+          </p>
+          <p class="qr-url" aria-label="URL del sitio">
+            thejuanz.github.io/transito-de-venus/exoplanetas.html
+          </p>
+        </div>
+        <div class="qr-code-col">
+          <div class="qr-frame">
+            <img id="qr-img"
+              src=""
+              alt="Código QR para acceder a la simulación"
+              width="180"
+              height="180"
+              style="display:block;">
+            <div id="qr-fallback" style="display:none;padding:1rem;text-align:center;font-size:0.7rem;font-family:monospace;word-break:break-all;color:#333;">
+              thejuanz.github.io/transito-de-venus/exoplanetas.html
+            </div>
+          </div>
+          <p class="qr-caption">Escanea con la cámara</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN -->
+    <div class="exo-page-footer-nav">
+      <a href="quiz.html" class="btn-primary" aria-label="Ir al quiz final">
+        Ir al Quiz Final →
+      </a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">
+        <div class="nav-logo-dot" aria-hidden="true"></div>
+        TRÁNSITO DE VENUS
+      </a>
+      <nav class="footer-links" aria-label="Navegación del pie de página">
+        <a href="sol.html">El Sol</a>
+        <a href="venus.html">Venus</a>
+        <a href="tierra.html">La Tierra</a>
+        <a href="exoplanetas.html">Laboratorio</a>
+        <a href="quiz.html">Quiz Final</a>
+      </nav>
+      <p class="footer-note">
+        Próximo tránsito: <strong>10 dic 2117</strong>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
